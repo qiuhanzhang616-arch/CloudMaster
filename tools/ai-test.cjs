@@ -7,10 +7,10 @@ const phone=w<680,page=await b.newPage({viewport:{width:w,height:h},hasTouch:pho
 let errors=[]
 page.on('pageerror',e=>{errors.push(e.message);console.log('ERR',e.message,e.stack?.slice(0,260))})
 page.setDefaultTimeout(2500)
-const url=pathToFileURL(path.resolve(file)).href,ev=fn=>page.evaluate(fn),click=s=>page.locator(s).first()[phone?'tap':'click'](),shot=n=>page.screenshot({path:'新版预览/AI-'+n+'.png'})
+const url=pathToFileURL(path.resolve(file)).href,ev=fn=>page.evaluate(fn),click=s=>page.locator(s).first()[phone?'tap':'click'](),shot=n=>page.screenshot({path:'screenshots/ai-'+n+'.png'})
 await page.route(/^https?:/,r=>r.abort())
 await page.goto(url)
-await click(phone?'.axHomeEntry':'.aiEntry');await shot(phone?'iPhone':'电脑')
+await click(phone?'.axHomeEntry':'.aiEntry');await shot(phone?'iphone':'desktop')
 if(!phone){
  await click('.axPhone')
  const frame=page.frameLocator('iframe')
@@ -18,7 +18,7 @@ if(!phone){
  await frame.locator('.axTile').nth(1).click()
  await click('.mtitle .quiet')
 }
-await click('.axTile');await click('.axUnit>button');await click('.axSections button:nth-child(2)');if(!phone)await shot('对比')
+await click('.axTile');await click('.axUnit>button');await click('.axSections button:nth-child(2)');if(!phone)await shot('compare')
 await click('.axSections button:nth-child(3)');await click('.axMats button');assert.ok((await page.locator('#sampleText').inputValue()).includes('shipping'));await click('.mtitle .quiet');await click('.axCheck input')
 assert(await ev(()=>data.aiSpace.steps['0-0-0']))
 await click('.axSections button:nth-child(4)')

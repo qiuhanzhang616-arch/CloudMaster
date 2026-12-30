@@ -8,7 +8,7 @@ for(const file of ['index.html','CloudMaster-iPhone.html']){
  let errors=[]
  page.on('pageerror',e=>{console.log(e.message);errors.push(e.message)})
  await page.route(/^https?:/,r=>r.abort());page.setDefaultTimeout(3000)
- const ev=f=>page.evaluate(f),click=s=>page.locator(s).first().click(),snap=n=>page.screenshot({path:'新版预览/'+n+'-'+(phone?'iPhone':'电脑')+'.png'})
+ const ev=f=>page.evaluate(f),click=s=>page.locator(s).first().click(),snap=n=>page.screenshot({path:'screenshots/'+n+'-'+(phone?'iphone':'desktop')+'.png'})
  await page.goto(pathToFileURL(path.resolve(file)).href)
  const audit=await ev(()=>{
   const fail=[]
@@ -25,8 +25,8 @@ for(const file of ['index.html','CloudMaster-iPhone.html']){
  console.log(file,audit);assert.deepEqual(audit,[705,660,[]])
  await ev(()=>{practice([1],'单题练习');['A','B','C','D'].forEach(pick);markQ()})
  assert.equal(await ev(()=>data.work[1].ok),true)
- await ev(()=>document.querySelector('.analysisBox').scrollIntoView({block:'start'}));await ev(()=>scrollBy(0,-80));await snap('第1题')
- await ev(()=>{practice([326],'单题练习');pick('C');markQ();document.querySelector('.analysisBox').scrollIntoView({block:'start'});scrollBy(0,-75)});await snap('第326题')
+ await ev(()=>document.querySelector('.analysisBox').scrollIntoView({block:'start'}));await ev(()=>scrollBy(0,-80));await snap('q1')
+ await ev(()=>{practice([326],'单题练习');pick('C');markQ();document.querySelector('.analysisBox').scrollIntoView({block:'start'});scrollBy(0,-75)});await snap('q326')
  assert.equal(await ev(()=>data.work[326].ok),true)
  await ev(()=>{practice([382],'单题练习');pick('A');markQ();endPractice()});assert.deepEqual(await ev(()=>[currentReport.count,currentReport.score,wrongIds().includes(382)]),[0,null,false])
  await ev(()=>{practice([553],'单题练习');pick('A');markQ()});assert.equal(await ev(()=>data.errors[553]),true)

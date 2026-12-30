@@ -44,11 +44,11 @@ report+=`
 - 题号按来源保留，重复或近似题仍计入。例如 101 和 440 考同一知识点。各题指定一个主课时，用于避免跨章节重复计数。多知识点题可涉及其他章节。
 - 原卷中 ${BANK.filter(q=>!q.why).length} 题没有附解析。其余可能只有文档链接或截图。新版为 705 题补充了文字解释及技术资料链接，另有 ${demos.length} 道原题拆解，未将关联讲义当作逐项答案证明。
 - 200 题用安全现象替代原脚本输入；245 题根据 PDF 第 109 页修正跨行答案；327 题在原 PDF 第 138 至 139 页未见题干提到的图，改为文字提示；442 题只在解析区有连线图，答题时展示文字匹配。435、619 有多余候选项，允许不选。
-- 194、408、598 的安全组规则口径、452 的组件语义、476 的异地数据丢失表述与 617 的容量前提等需要结合当前环境复核。671 涉及已停售能力。对照 [华为云安全组说明](https://support.huaweicloud.com/usermanual-vpc/zh-cn_topic_0073379079.html) 和 [同步复制停售公告](https://support.huaweicloud.com/bulletin-sdrs/sdrs_08_0001.html)。以《答案复核记录》中的修订和存疑规则为准，未逐题获得官方确认。
+- 194、408、598 的安全组规则口径、452 的组件语义、476 的异地数据丢失表述与 617 的容量前提等需要结合当前环境复核。671 涉及已停售能力。对照 [华为云安全组说明](https://support.huaweicloud.com/usermanual-vpc/zh-cn_topic_0073379079.html) 和 [同步复制停售公告](https://support.huaweicloud.com/bulletin-sdrs/sdrs_08_0001.html)。以《answer-review-log.md》中的修订和存疑规则为准，未逐题获得官方确认。
 - 题库来源为本地用户提供的 H13-831 V2.0 资料，共 279 页。题目文字、选项和图片仅限个人学习，请勿公开发布。控制台和文档使用华为云中国站，已检查公开请求的响应，未代登录。登录后路由可能受区域、账号权限和产品更名影响。
 
 ## 课时与题号
 
 `+body;
-fs.writeFileSync('题库覆盖检查.md',report)
-fs.writeFileSync('产品入口.md','# 华为云产品入口\n\n在浏览器自行登录，进入后确认区域和项目。\n\n| 产品 | 产品控制台 | 官方文档 |\n|---|---|---|\n'+Object.values(services).map(([a,b,c])=>'| '+a+' | [打开控制台]('+b+') | [查看文档]('+c+') |').join('\n'))
+fs.writeFileSync('bank-coverage-check.md',report)
+fs.writeFileSync('product-entry.md','# 华为云产品入口\n\n在浏览器自行登录，进入后确认区域和项目。\n\n| 产品 | 产品控制台 | 官方文档 |\n|---|---|---|\n'+Object.values(services).map(([a,b,c])=>'| '+a+' | [打开控制台]('+b+') | [查看文档]('+c+') |').join('\n'))

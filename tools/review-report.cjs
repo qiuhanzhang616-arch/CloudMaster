@@ -27,4 +27,4 @@ md+='\n## 两道示例\n'
 for(let id of [1,326])md+='\n### 第 '+id+' 题 · '+pretty(changes[id]?.[0]||db[id-1].key)+'\n\n'+rows[id-1][2].join('\n\n')+'\n\n可对照 '+citations(id)+'。\n'
 md+='\n## 存疑题\n\n| 题号 | 原卷 | 待核对的关键点 | 对照资料 |\n|---|---|---|---|\n'
 for(let q of data.filter(t=>t.flag))md+='| '+q.id+' | '+pretty(q.key)+' | '+q.flag+' | '+citations(q.id)+' |\n'
-fs.writeFileSync(path.join(base,'答案复核记录.md'),md)
+fs.writeFileSync(path.join(base,'answer-review-log.md'),md)

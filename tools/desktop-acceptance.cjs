@@ -1,7 +1,7 @@
 // Black-box user flows. Clean browser profiles, no user data and no live cloud calls.
 const {chromium}=require('playwright')
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{pathToFileURL}=require('node:url')
-const dir=path.resolve(__dirname,'..'),out=path.join(dir,'电脑端验证')
+const dir=path.resolve(__dirname,'..'),out=path.join(dir,'desktop-verification')
 fs.mkdirSync(out,{recursive:true})
 const from=n=>pathToFileURL(path.join(dir,n)).href
 const content=id=>JSON.parse(fs.readFileSync(path.join(dir,'src','ai-'+id+'.json'),'utf8'))
@@ -20,8 +20,8 @@ async function run(channel,width,height){
  p.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,160))})
  await p.route(/^https?:/,r=>{hits.push(r.request().url());r.abort()})
  try {
- await p.goto(from('AI专区.html'));await one('.axTile').waitFor()
- assert.equal(await p.locator('.axTile').count(),3);await noOverflow('entry');await grab('学习概览')
+ await p.goto(from('ai-hub.html'));await one('.axTile').waitFor()
+ assert.equal(await p.locator('.axTile').count(),3);await noOverflow('entry');await grab('learning-overview')
  await click('.axExit');await p.reload();assert.equal(await p.locator('.chMain').count(),20)
  await click('.aiEntry');checked('独立入口、主界面入口与 HCIE 返回')
  await p.reload();await one('.axTile').waitFor()
@@ -96,7 +96,7 @@ async function run(channel,width,height){
  for(const [j,v] of values.entries())await p.selectOption('#axParam'+j,''+v)
  await click('.axSim .axBtn');assert.match(await one('.axSim small').innerText(),/已通过/)
  }
- assert.match(await one('#axLogs').innerText(),/130 元/);await grab('净额核算');checked('3 个本地实验的失败、修改和通过')
+ assert.match(await one('#axLogs').innerText(),/130 元/);await grab('net-calculation');checked('3 个本地实验的失败、修改和通过')
  await click('.tools [aria-label="AI 笔记"]');await p.fill('#axMemo','验收笔记：130 元');await click('#axSave')
  await p.reload();await one('.axTile').waitFor();await click('.tools [aria-label="AI 笔记"]');assert.match(await one('.modal').innerText(),/130 元/)
  await click('.mtitle .quiet');checked('笔记刷新后仍保留')
@@ -120,7 +120,7 @@ async function run(channel,width,height){
  assert.match(await one('.axScore').innerText(),/100%/)
  assert.equal(await p.locator('details.response').count(),num);await click('details.response summary')
  assert.ok(await p.locator('details[open] .axDocs a').count()>0);await noOverflow(test)
- if(num===56)await grab('综合测验')
+ if(num===56)await grab('comprehensive-quiz')
  checked(test+' '+num+' 题，包含标记、刷新、续答与解析')
  }
  assert.equal(seen.size,64);await nav('学习概览')

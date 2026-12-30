@@ -1,4 +1,4 @@
-# CloudMaster 电脑端验证
+# CloudMaster Desktop Verification
 
 2026 年 12 月 29 日在 Windows 上使用本机 Chrome 159.0.8154.113（1366 × 768）和 Microsoft Edge 159.0.4402.78（1920 × 1080）进行浏览器自动化验证。两套桌面验收均通过 12 组检查。测试使用全新隔离的浏览器配置，不改写个人学习进度。
 
