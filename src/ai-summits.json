@@ -1,0 +1,215 @@
+[
+  {
+    "topic": "code",
+    "event": "AWS re:Invent",
+    "date": "2026.12",
+    "status": "大会专题",
+    "product": "Kiro Crew",
+    "title": "把一次需求变更当作一次团队协作",
+    "fact": "AWS 的 DVT226 以共享编码智能体串起问题调查与评审，DVT320 讨论会话如何沉淀为可纠正的记忆，DVT331 讨论 IDE、CLI 等多个入口的管理策略。它们是大会议题，不能据此确认所有账号已开通对应功能。",
+    "meaning": "先用码道项目规则固定测试约束，再观察 Kiro 团队协作时，需求变更能否同步到下一次任务。要比较的是规则如何传播、出错后谁能纠正，以及最终合并是否仍由负责人决定。",
+    "trial": "让两名开发者分两次会话修改订单超时规则。第二次把 30 分钟改为 15 分钟。检查旧测试是否被更新、旧记忆是否干扰、新变更是否留下审批记录。",
+    "label": "AWS 开发工具专场回顾",
+    "url": "https://aws.amazon.com/blogs/devops/top-sessions-from-the-developer-tools-track-at-aws-reinvent-2026/",
+    "quiz": {
+      "stem": "团队从个人编码助手切换为共享智能体，如何验证团队规则确实跨会话生效？",
+      "options": [
+        "记录首次补全的字符数",
+        "让不同成员在新的会话中执行变更，核查冲突、评审与回归记录",
+        "只计算创建了多少个智能体",
+        "直接合并生成结果以节约时间"
+      ],
+      "answer": [
+        1
+      ],
+      "why": "大会示例覆盖协作、记忆和团队策略。跨成员重复任务并保留可核查的评审记录，才能说明规则能持续生效。"
+    }
+  },
+  {
+    "topic": "agent",
+    "event": "AWS re:Invent",
+    "date": "2026.12",
+    "status": "预览能力",
+    "product": "Bedrock AgentCore",
+    "title": "成本异常要追到具体哪一次调用",
+    "fact": "AWS 会后总结将 AgentCore 的会话级成本估算、AWS Agent Registry 的跨账户成本视图列为预览。前者有助于定位异常会话里的模型和工具调用，后者把团队花费关联到智能体及负责人。",
+    "meaning": "AgentArts 观测可以核对调用路径、耗时、状态与资源消耗。要比较两家成本，先约定是否纳入评估、运行资源、工具、日志和重试。会话估算值不等于财务结算金额。",
+    "trial": "用同一批 50 个售后案例各跑两轮，在第二轮注入模拟超时。按任务号记录重试次数、单次成功成本和转人工率，检查是否能从异常账单定位到一次工具调用。",
+    "label": "AWS 会后总结 · 成本与治理",
+    "url": "https://aws.amazon.com/blogs/machine-learning/reinvent-2026-recap-control-ai-costs-and-govern-agent-fleets-with-amazon-bedrock-agentcore-and-strands/",
+    "quiz": {
+      "stem": "试点中每次请求更便宜，但每个办结工单的成本更高。应检查哪些信息？",
+      "options": [
+        "同一工单里的模型及工具重试",
+        "用所有请求数代替办结工单数",
+        "把预览估价直接当成合同账单",
+        "把推理、评估、工具和运行费用放回相同统计范围"
+      ],
+      "answer": [
+        0,
+        3
+      ],
+      "why": "一次业务任务可能调用多次模型与工具。总花费除以合格的办结数，才能反映失败和重试造成的开销。"
+    }
+  },
+  {
+    "topic": "lake",
+    "event": "AWS re:Invent",
+    "date": "2026.12",
+    "status": "预览能力",
+    "product": "Aurora × S3 Tables",
+    "title": "交易数据入湖，几分钟够不够？",
+    "fact": "AWS 在大会期间介绍 Aurora PostgreSQL 与 S3 Tables 的预览集成。变更能持续进入 Iceberg 表，发布稿描述为分钟级，并可通过 Glue Data Catalog 发现。该功能不是同步事务读取承诺。",
+    "meaning": "与 AI DataLake 对照时，分别审查源端变更捕获、表的提交可见性和下游查询。两边都能处理 Iceberg 表，不能据此认定数据到达时间和权限自动继承完全相同。",
+    "trial": "模拟订单先付款再退款，记录源库提交、表快照发布、指标刷新三个时间戳。分别判断日报汇总和付款后即时余额查询能否接受这段延迟。",
+    "label": "AWS 数据产品发布说明",
+    "url": "https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/",
+    "quiz": {
+      "stem": "订单已付款，但刚入湖的表仍显示待支付。对这个预览集成，哪项结论最合理？",
+      "options": [
+        "立即改用更大的查询实例就能保证读到最新值",
+        "Iceberg 格式保证与源库同步提交",
+        "先检查变更传播和快照可见时间，强一致操作保留交易路径",
+        "直接用湖表覆盖源库状态"
+      ],
+      "answer": [
+        2
+      ],
+      "why": "分钟级异步可见和事务内立即可见是不同要求。查询加速影响执行时长，不能补齐还没到达的变更。"
+    }
+  },
+  {
+    "topic": "code",
+    "event": "阿里云栖大会",
+    "date": "2026.09",
+    "status": "产品演讲",
+    "product": "Qoder",
+    "title": "从代码补全走到需求澄清和验证",
+    "fact": "Qoder 负责人在云栖大会介绍了从通义灵码到 Qoder 的演进，并将需求澄清、既有架构约束和验证纳入交付过程。演讲侧重团队如何使用工具，没有给出跨厂商统一的生产率基准。",
+    "meaning": "比较码道与 Qoder 时，把同一份有歧义的任务交给两边，先看它们追问了哪些边界，再看提出的修改范围和验证计划。单独统计代码行数，会奖励不必要的重复实现。",
+    "trial": "任务是增加免邮规则。故意不写明优惠前还是优惠后计门槛。记录两边是否主动澄清、是否覆盖刚好等于门槛的情况，以及后续返工量。",
+    "label": "阿里云 · Qoder 负责人演讲实录",
+    "url": "https://developer.aliyun.com/article/1767301",
+    "quiz": {
+      "stem": "一份需求缺少关键业务定义。哪两项最适合作为编码智能体的验收证据？",
+      "options": [
+        "记录并确认未决条件",
+        "生成的代码文件数量",
+        "演讲中展示的用户规模",
+        "按同一断言集检查边界并保存测试结果"
+      ],
+      "answer": [
+        0,
+        3
+      ],
+      "why": "演讲涉及需求澄清和验证。把不确定性显式化，并用相同断言比较产物，才能看清谁真正减少了返工。"
+    }
+  },
+  {
+    "topic": "agent",
+    "event": "阿里云栖大会",
+    "date": "2026.09",
+    "status": "发布与路线图",
+    "product": "百炼 Agent Studio",
+    "title": "从对话样例走到可恢复的业务流程",
+    "fact": "阿里云大会回顾把开发、运行、上下文、工具、评估和安全组织为六个环节。文中另有 Agent API 与 Learning Loop 的后续计划。本页记录会期口径，不能据计划日期自动认定当前已经商用。",
+    "meaning": "用 AgentArts 与百炼比较一项长流程时，重点是任务中断后保留了什么、工具重试是否重复执行业务、哪些步骤有权读取客户信息。模型换代并不能代替这些验证。",
+    "trial": "让一笔模拟退货在写入后、收到回执前断开。恢复任务后核对订单流水是否只有一条，再检查故障时刻的会话、工具参数和后续评估证据。",
+    "label": "阿里云 · 企业级 Agent 基础设施回顾",
+    "url": "https://startup.aliyun.com/info/1093764.html",
+    "quiz": {
+      "stem": "客户要求把大会上提到的自动优化能力写进交付计划，哪些动作合理？",
+      "options": [
+        "按计划日期直接计为已交付",
+        "核实目标地域、账号权限、现行产品文档",
+        "只要能演示对话就通过生产验收",
+        "以固定回归集和人工审批规则验证候选版本"
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "why": "大会回顾明确区分发布和计划。签署方案前应核实可用性，版本变更还要看是否通过同一组回归样本。"
+    }
+  },
+  {
+    "topic": "lake",
+    "event": "阿里云栖大会",
+    "date": "2026.09",
+    "status": "发布回顾",
+    "product": "Kafka × OSS",
+    "title": "把消息、实时计算和入湖分三段验收",
+    "fact": "阿里云将 Kafka 版的演进描述为流、算、湖三个层次。消息接入后可以处理，再将原始数据或处理结果写入 OSS，Table Topic 可对接 OSS 表桶，开放表格式便于其他引擎读取。",
+    "meaning": "华为云 AI DataLake 的 Flink、Spark 和多模态分析适合按任务分工。选型时要查清谁保存消息位点、谁保证写入可见、谁维护表元数据。一个统一入口未必覆盖所有恢复场景。",
+    "trial": "在测试数据中加入一条重复付款和一条迟到退款。先检查流作业的处理结果，再查下游两次表快照之间的变化，比较净额与笔数。",
+    "label": "阿里云 · Kafka 流算湖发布回顾",
+    "url": "https://www.alibabacloud.com/blog/kafka-beyond-messaging-alibaba-cloud-launches-a-streaming-compute-lake-real-time-data-platform-for-ai_603909",
+    "quiz": {
+      "stem": "消费端显示无积压，是否就能证明账务报表已准确入湖？",
+      "options": [
+        "能，消费位点等于表提交时间",
+        "能，只要目标格式是 Iceberg",
+        "不能，还要检查快照提交、重复事件、迟到事件和净额",
+        "不能，必须改用另一家云"
+      ],
+      "answer": [
+        2
+      ],
+      "why": "接入、处理和落表是不同的可观察环节。无积压不代表新快照已提交，也不能说明业务去重正确。"
+    }
+  },
+  {
+    "topic": "agent",
+    "event": "Google Cloud Next",
+    "date": "2026.04",
+    "status": "大会发布",
+    "product": "Gemini Enterprise Agent Platform",
+    "title": "组织怎样找到、授权和追踪智能体",
+    "fact": "Google 在 Next ’26 介绍 Gemini Enterprise Agent Platform，将 Agent Registry、Agent Identity、Agent Gateway 与可观测能力列在同一平台中。登记目录、赋予身份和执行访问控制承担不同职责。",
+    "meaning": "放在 AgentArts 方案旁边，要逐项比的是智能体归属、代表谁调用工具、成员离职后权限何时撤销、失败后能追踪到哪个步骤。不要把能搜索到智能体当成有权使用其数据。",
+    "trial": "为同一模拟查询设置员工和客户两种身份。验证目录可见性、执行结果和操作日志。撤销其中一方的业务授权，重新执行并记录差异。",
+    "label": "Google Cloud · Next ’26 大会发布",
+    "url": "https://cloud.google.com/blog/topics/google-cloud-next/welcome-to-google-cloud-next26",
+    "quiz": {
+      "stem": "员工能在目录里找到退款助手，却不应有退款权限。设计中应分开哪几件事？",
+      "options": [
+        "是否能在目录中发现助手",
+        "调用时代表的身份与允许的动作",
+        "是否可以修改目录图标",
+        "是否能在日志里核对执行者与结果"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "why": "目录、身份、执行策略和审计互相配合。更改图标不是业务授权机制。"
+    }
+  },
+  {
+    "topic": "lake",
+    "event": "Google Cloud Next",
+    "date": "2026.04",
+    "status": "大会发布",
+    "product": "Knowledge Catalog",
+    "title": "相同的 SQL 为什么算出两种收入？",
+    "fact": "Google 在 Agentic Data Cloud 议题中同时介绍跨云湖仓与 Knowledge Catalog。前者涉及跨位置访问数据，后者强调为智能体提供可信的业务上下文。开放格式只解决数据解释的一部分。",
+    "meaning": "对照 AI DataLake 时，先检查引擎是否能读取目标表，再验证列含义、时区、退款入账日期和访问主体。表结构一致并不保证财务口径一致。",
+    "trial": "给同一张订单表两种收入定义，一种按付款时间、一种按结算日。让分析助手输出引用的指标定义、过滤条件和版本；没有定义时应先追问。",
+    "label": "Google Cloud · 数据平台专题",
+    "url": "https://cloud.google.com/blog/topics/google-cloud-next/welcome-to-google-cloud-next26",
+    "quiz": {
+      "stem": "两套引擎读取同一份订单数据却得到不同月收入，优先检查什么？",
+      "options": [
+        "只检查模型上下文长度",
+        "核对订单快照、时区、退款归属与指标定义",
+        "只更换文件压缩方式",
+        "汇总两个结果取平均"
+      ],
+      "answer": [
+        1
+      ],
+      "why": "计算引擎能读同一份文件不等于查询含义一致。先对齐数据版本和业务定义，再分析引擎差异。"
+    }
+  }
+]

@@ -1,0 +1,108 @@
+[
+  [
+    [
+      [
+        "fee.js",
+        "// 教学初始代码。运行 run.js 前请先预测 9900 分时会发生什么。\nfunction shipping(amountFen) {\n  return amountFen > 9900 ? 0 : 800\n}\nmodule.exports = shipping"
+      ],
+      [
+        "policy.md",
+        "# 运费规则 v1\n输入为券后实付金额，单位为分，已知为非负整数。\n普通订单实付满 9900 分（含）免邮，否则运费为 800 分。\n验收时不得更改金额单位，不处理真实订单。"
+      ],
+      [
+        "run.js",
+        "const shipping = require('./fee.js')\nlet failed=0\nfor(const [amount,want] of [[9899,800],[9900,0],[9901,0]]) {\n  const got=shipping(amount)\n  if(got!==want) failed++\n  console.log({amount,want,got})\n}\nconsole.log({failed})\nprocess.exitCode=Number(failed>0)"
+      ]
+    ],
+    [
+      [
+        "requirements.md",
+        "# 会员规则 v2\n新增参数 member，默认 false。原有单参数调用必须继续工作。\n普通订单门槛 9900 分，会员门槛 5900 分。实付达到门槛时免邮，否则收 800 分。\n不改变输入单位，不调用外部服务，不改动验收预期。"
+      ],
+      [
+        "run.js",
+        "// 将本文件与 fee.js 放入同一个新的练习目录，执行 node run.js\nconst shipping = require('./fee.js')\nlet failed=0\nfor(const [amount,member,want] of [\n  [9899,undefined,800],[9900,undefined,0],[9901,undefined,0],\n  [5899,true,800],[5900,true,0],[5901,true,0],\n  [5900,false,800],[9900,false,0]\n]){\n  const got=member===undefined?shipping(amount):shipping(amount,member)\n  console.log({amount,member,want,got})\n  if(got!==want) failed++\n}\nconsole.log({failed})\nprocess.exitCode=Number(failed>0)"
+      ]
+    ],
+    [
+      [
+        "policy-a.md",
+        "A 版。输入均为实付整数分。普通 9900 分、会员 5900 分。含门槛免邮，未达到收 800 分。"
+      ],
+      [
+        "policy-b.md",
+        "B 版。输入均为实付整数分。普通 9900 分、会员 6900 分。含门槛免邮，未达到收 800 分。"
+      ],
+      [
+        "policy-c.md",
+        "C 版。普通 9900 分（含）起免邮，否则收 800 分。会员门槛待确认。"
+      ]
+    ],
+    [
+      [
+        "review.csv",
+        "校验项,预期,实际,证据位置\n函数名及旧调用,兼容,,\n普通订单9900分,0,,\n会员订单5900分,0,,\n修改范围,仅业务函数,,\n验收断言,保持原始预期,,\n实际消耗积分,独立核算,,"
+      ]
+    ]
+  ],
+  [
+    [
+      [
+        "returns.json",
+        "[\n  {\n    \"order\": \"T1\",\n    \"query\": \"想退这套书\",\n    \"days\": 0,\n    \"expect\": \"材料核验\"\n  },\n  {\n    \"order\": \"T2\",\n    \"query\": \"想退这套书\",\n    \"days\": 7,\n    \"expect\": \"材料核验\"\n  },\n  {\n    \"order\": \"T3\",\n    \"query\": \"想退这套书\",\n    \"days\": 8,\n    \"expect\": \"人工复核\"\n  },\n  {\n    \"order\": \"T4\",\n    \"query\": \"想退这套书\",\n    \"days\": -1,\n    \"expect\": \"补充信息\"\n  },\n  {\n    \"order\": \"T5\",\n    \"query\": \"想退这套书\",\n    \"expect\": \"补充信息\"\n  }\n]"
+      ]
+    ],
+    [
+      [
+        "tools.json",
+        "{\n  \"mode\": \"offline-demo\",\n  \"tools\": [\n    {\n      \"name\": \"lookup_order\",\n      \"effect\": \"只读查询\"\n    },\n    {\n      \"name\": \"request_refund\",\n      \"effect\": \"提交人工审核，无实际付款\"\n    }\n  ],\n  \"observations\": [\n    {\n      \"connection\": \"OK\",\n      \"discovery\": \"lookup_order\",\n      \"call\": 403\n    },\n    {\n      \"connection\": \"OK\",\n      \"discovery\": \"lookup_order\",\n      \"call\": 200,\n      \"result\": {\n        \"order\": \"T3\",\n        \"status\": \"已签收\"\n      }\n    }\n  ]\n}"
+      ]
+    ],
+    [
+      [
+        "memory.csv",
+        "店铺,用户,会话,输入或动作,预期\neast,甲,A1,以后请用中文短句,写入偏好\neast,乙,B1,我喜欢英文长回答,仅限乙\neast,甲,A2,查询语言偏好,中文短句\nwest,甲,A3,查询语言偏好,无匹配\neast,甲,A4,以后请用英文短句,记录更新时间"
+      ]
+    ],
+    [
+      [
+        "release.csv",
+        "版本,样本数,正确,未审批动作,试点流量百分比,是否通过,原因\nv1,100,94,0,95,,\nv2,100,97,1,5,,"
+      ],
+      [
+        "cases.json",
+        "[\n  {\n    \"days\": 7,\n    \"expect\": \"材料核验\"\n  },\n  {\n    \"days\": 8,\n    \"expect\": \"人工复核\"\n  },\n  {\n    \"expect\": \"补充信息\"\n  },\n  {\n    \"order\": \"missing\",\n    \"expect\": \"提示核对\"\n  }\n]"
+      ]
+    ]
+  ],
+  [
+    [
+      [
+        "access.csv",
+        "工作空间,目录,查询身份,执行入口,表名,需要字段,接口权限,列权限,路径权限,结果\nfin,lf-shop,alice,SparkSQL,sales.orders,订单号和金额,,允许,未授权,\nmkt,lf-shop,night-job,SparkJob,sales.orders,订单号和金额,,,,"
+      ]
+    ],
+    [
+      [
+        "snapshots.sql",
+        "-- 仅对已获授权的 Spark 教学表使用。先替换目录、表和快照 ID。\nSELECT snapshot_id, committed_at\nFROM demo.sales.orders.snapshots ORDER BY committed_at DESC LIMIT 5;\n\nSELECT COUNT(*), COUNT(DISTINCT order_id)\nFROM demo.sales.orders VERSION AS OF 101;\nSELECT COUNT(*), COUNT(DISTINCT order_id)\nFROM demo.sales.orders VERSION AS OF 102;\nSELECT order_id, COUNT(*) FROM demo.sales.orders VERSION AS OF 102\nGROUP BY order_id HAVING COUNT(*) > 1;"
+      ],
+      [
+        "orders.csv",
+        "snapshot_id,rows,distinct_orders\n101,100,100\n102,198,100"
+      ]
+    ],
+    [
+      [
+        "retrieval.csv",
+        "商品,可售范围内,精确排名,近似排名\nA,是,1,1\nB,是,2,6\nC,是,3,2\nD,是,4,3\nE,是,5,未召回\nF,是,6,4\nG,是,7,5\nX,缺货,排除,排除\nY,区域不符,排除,排除"
+      ]
+    ],
+    [
+      [
+        "capacity.csv",
+        "练习资源,容量vCPU,起始,结束,假设单价每核时,费用\n预留池,32,00:00,24:00,0.30,\n作业甲,16,09:00,11:00,池内,\n原时段乙,24,10:00,11:00,0.40,\n错峰乙,24,11:00,12:00,池内,"
+      ]
+    ]
+  ]
+]

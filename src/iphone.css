@@ -1,0 +1,20 @@
+html{--top-gap:env(safe-area-inset-top,0px);--text:16px;--head:calc(56px + var(--top-gap))}
+html[data-reading="1"]{--text:18px}
+html[data-reading="2"]{--text:20px}
+body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+header{padding-top:var(--top-gap);left:0;padding-left:env(safe-area-inset-left,0px);padding-right:calc(13px + env(safe-area-inset-right,0px))}
+#side{padding-top:calc(22px + var(--top-gap));padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+.mobileQuick{display:grid;grid-template-columns:1.2fr 1.15fr 1fr;gap:6px;margin-top:13px}
+.mobileQuick button{gap:5px;background:#eaf1ff;color:#214ecc;font-weight:600;font-size:13px;min-height:45px;border:1px solid #d9e6ff;border-radius:12px}
+.mobileQuick button:nth-child(2){background:#e4f6f2;border-color:#d1efe8;color:#0b756d}
+.mobileQuick button:last-child{color:#485874;background:white;border-color:#e0e8f5}
+.paperPage .box h2.stem,.page article p,.worked p.plainOpt,.page .opt,.matchPool p,.response p,.analysisBox p,.box .field,.caseDeep p,.guide p,.stepLinks+div p,.flow #flowText{font-size:var(--text);line-height:1.78}
+.box .field,.box .opt,.analysisBox,.response,.worked{overflow-wrap:anywhere}
+.portals a,.sourceLine button,.stepLinks button,.confidence button,.textLink,.answerGrid button,.actions .primary,.actions .secondary{min-height:42px}
+.portals>div{padding-block:0}
+.sectionHeading input#searchCourse{font-size:16px;min-height:42px}
+.sectionHeading input#searchCourse::placeholder{font-size:13px}
+.paper .paperTop button,.paper .examStats button{min-height:40px}
+.paper main{padding-bottom:calc(44px + env(safe-area-inset-bottom,0px))}
+@media(max-width:360px){.mobileQuick button{font-size:12px;gap:3px}.mobileQuick button svg{width:14px}.mobileQuick{gap:4px}}
+@media(min-width:681px) and (max-width:960px){main{padding-bottom:60px}.hero{margin-top:8px}}

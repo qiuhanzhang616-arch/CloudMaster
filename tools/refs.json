@@ -1,0 +1,226 @@
+{
+  "qt": [
+    "QingTian系统组件",
+    "twp-ecs/ecs_twp_0005.html"
+  ],
+  "dnsG": [
+    "DNS",
+    "dns/"
+  ],
+  "natgatewayBase": [
+    "NAT网关",
+    "natgateway/"
+  ],
+  "rdsBase": [
+    "RDS数据库",
+    "rds/"
+  ],
+  "rdsRestore": [
+    "MySQL库表时间点恢复",
+    "usermanual-rds-mysql/rds_05_0036.html"
+  ],
+  "video": [
+    "视频智能分析服务",
+    "productdesc-vias/vias_01_0001.html"
+  ],
+  "mdr": [
+    "管理检测与响应",
+    "productdesc-mdr/mdr_01_0001.html"
+  ],
+  "codearts": [
+    "Scrum项目需求管理流程",
+    "usermanual-projectman/devcloud_hlp_00032.html"
+  ],
+  "ddd": [
+    "EventStorming事件风暴",
+    "https://www.eventstorming.com/"
+  ],
+  "esw": [
+    "跨机房二层互联",
+    "bestpractice-esw/esw_bestpractice_0003.html"
+  ],
+  "cfwBase": [
+    "云防火墙",
+    "cfw/"
+  ],
+  "hilensrel": [
+    "HiLens与ModelArts的关系",
+    "hilens_faq/hiLens_03_0075.html"
+  ],
+  "redisconnect": [
+    "内网访问GeminiDB-Redis",
+    "redisug-nosql/redis_faq_0105.html"
+  ],
+  "prom": [
+    "Prometheus · Node Exporter",
+    "https://github.com/prometheus/node_exporter"
+  ],
+  "finref": [
+    "云化收益分析",
+    "intl/zh-cn/usermanual-caf/caf_01_0022.html"
+  ],
+  "mysqlrep": [
+    "MySQL复制原理",
+    "https://dev.mysql.com/doc/refman/8.4/en/replication.html"
+  ],
+  "pg": [
+    "PostgreSQL数据库与模式",
+    "https://www.postgresql.org/docs/current/ddl-schemas.html"
+  ],
+  "agile": [
+    "敏捷宣言·原则",
+    "https://agilemanifesto.org/iso/zhchs/principles.html"
+  ],
+  "xss": [
+    "OWASP · 跨站脚本防护",
+    "https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.md"
+  ],
+  "dockerlayer": [
+    "Docker镜像层与可写层",
+    "https://docs.docker.com/engine/storage/drivers/"
+  ],
+  "dockerbuild": [
+    "Docker构建镜像",
+    "https://docs.docker.com/reference/cli/docker/image/build/"
+  ],
+  "dockersave": [
+    "Docker保存镜像",
+    "https://docs.docker.com/reference/cli/docker/image/save/"
+  ],
+  "dockerpush": [
+    "Docker推送镜像",
+    "https://docs.docker.com/reference/cli/docker/image/push/"
+  ],
+  "rs": [
+    "Kubernetes · replicaset",
+    "https://kubernetes.io/zh-cn/docs/concepts/workloads/controllers/replicaset/"
+  ],
+  "deploy": [
+    "Kubernetes · deployment",
+    "https://kubernetes.io/zh-cn/docs/concepts/workloads/controllers/deployment/"
+  ],
+  "daemon": [
+    "Kubernetes · daemonset",
+    "https://kubernetes.io/zh-cn/docs/concepts/workloads/controllers/daemonset/"
+  ],
+  "pod": [
+    "Kubernetes · pods",
+    "https://kubernetes.io/zh-cn/docs/concepts/workloads/pods/"
+  ],
+  "svc": [
+    "Kubernetes · service",
+    "https://kubernetes.io/zh-cn/docs/concepts/services-networking/service/"
+  ],
+  "ingress": [
+    "Kubernetes · ingress",
+    "https://kubernetes.io/zh-cn/docs/concepts/services-networking/ingress/"
+  ],
+  "probes": [
+    "Kubernetes · probes",
+    "https://kubernetes.io/zh-cn/docs/concepts/workloads/pods/probes/"
+  ],
+  "krbac": [
+    "Kubernetes · rbac",
+    "https://kubernetes.io/zh-cn/docs/reference/access-authn-authz/rbac/"
+  ],
+  "dccBase": [
+    "专属计算集群",
+    "dcc/"
+  ],
+  "eipBase": [
+    "弹性公网IP",
+    "eip/"
+  ],
+  "servicestageBase": [
+    "应用管理与运维平台",
+    "servicestage/"
+  ],
+  "cphBase": [
+    "云手机服务器",
+    "productdesc-cph/cph_prod_0002.html"
+  ],
+  "nlpref": [
+    "AWS · 什么是自然语言处理",
+    "https://aws.amazon.com/cn/what-is/nlp/"
+  ],
+  "apmOld": [
+    "全链路拓扑",
+    "usermanual-apm/apm_02_0007.html"
+  ],
+  "elbcross": [
+    "跨VPC后端",
+    "bestpractice-elb/elb_bp_0301.html"
+  ],
+  "aomOld": [
+    "资源监控使用说明",
+    "usermanual-aom/aom_02_005001.html"
+  ],
+  "cesagent": [
+    "Agent状态说明",
+    "ces_faq/ces_faq_0085.html"
+  ],
+  "cesfaq": [
+    "操作系统监控数据滞后",
+    "intl/zh-cn/ally-visitor-1-usermanual-ces/ces_faq_0023.html"
+  ],
+  "peerdoc": [
+    "对等连接配置建议",
+    "usermanual-vpc/zh-cn_topic_0046809840.html"
+  ],
+  "rabbitmqBase": [
+    "RabbitMQ消息服务",
+    "rabbitmq/"
+  ],
+  "asmquick": [
+    "灰度发布",
+    "qs-asm/asm_qs_0009.html"
+  ],
+  "tp99": [
+    "TP99术语表",
+    "intl/en-us/pcre_gls/index.html?product=sms"
+  ],
+  "kata": [
+    "Kata Containers · 隔离机制",
+    "https://github.com/kata-containers/kata-containers"
+  ],
+  "job": [
+    "Kubernetes任务",
+    "https://kubernetes.io/zh-cn/docs/concepts/workloads/controllers/job/"
+  ],
+  "configmap": [
+    "Kubernetes配置",
+    "https://kubernetes.io/zh-cn/docs/concepts/configuration/configmap/"
+  ],
+  "kresource": [
+    "Kubernetes资源管理",
+    "https://kubernetes.io/zh-cn/docs/concepts/configuration/manage-resources-containers/"
+  ],
+  "kobj": [
+    "Kubernetes对象",
+    "https://kubernetes.io/zh-cn/docs/concepts/overview/working-with-objects/"
+  ],
+  "kns": [
+    "Kubernetes命名空间",
+    "https://kubernetes.io/zh-cn/docs/concepts/overview/working-with-objects/namespaces/"
+  ],
+  "promgraph": [
+    "Prometheus · 内置可视化功能",
+    "https://github.com/prometheus/prometheus"
+  ],
+  "ugosys": [
+    "UGO · 创建评估项目",
+    "https://support.huaweicloud.com/qs-ugo/ugo_02_0006.html"
+  ],
+  "ugomap": [
+    "UGO · 转换配置与表空间映射",
+    "https://support.huaweicloud.com/usermanual-ugo/ugo_03_0033.html"
+  ],
+  "springcloud": [
+    "Spring Cloud · 分布式应用能力",
+    "https://docs.spring.io/spring-cloud/docs/current/reference/html/"
+  ],
+  "ci": [
+    "GitHub 文档 · 持续集成",
+    "https://docs.github.com/zh/actions/get-started/continuous-integration"
+  ]
+}

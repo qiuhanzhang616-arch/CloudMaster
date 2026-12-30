@@ -1,0 +1,19 @@
+{ amount: 9899, want: 800, got: 800 }
+{ amount: 9900, want: 0, got: 800 }
+{ amount: 9901, want: 0, got: 0 }
+{ failed: 1 }
+
+{ amount: 9899, want: 800, got: 800 }
+{ amount: 9900, want: 0, got: 0 }
+{ amount: 9901, want: 0, got: 0 }
+{ failed: 0 }
+
+{ amount: 9899, member: undefined, want: 800, got: 800 }
+{ amount: 9900, member: undefined, want: 0, got: 0 }
+{ amount: 9901, member: undefined, want: 0, got: 0 }
+{ amount: 5899, member: true, want: 800, got: 800 }
+{ amount: 5900, member: true, want: 0, got: 0 }
+{ amount: 5901, member: true, want: 0, got: 0 }
+{ amount: 5900, member: false, want: 800, got: 800 }
+{ amount: 9900, member: false, want: 0, got: 0 }
+{ failed: 0 }

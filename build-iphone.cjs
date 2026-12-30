@@ -1,0 +1,16 @@
+const fs = require('node:fs')
+const path = require('node:path')
+const read = name => fs.readFileSync(path.join(__dirname,name),'utf8')
+const src = read('index.html')
+const inject = (str,here,replacement) => {
+  if(!str.includes(here)) throw Error('Missing mobile entry: '+here)
+  return str.replace(here,()=>replacement)
+}
+let html = inject(src,'</style>',read('src/iphone.css')+'\n</style>')
+html = inject(html,'</head>','<meta name="apple-mobile-web-app-title" content="CloudMaster"><meta name="format-detection" content="telephone=no"></head>')
+html = inject(html,'<title>CloudMaster · HCIE 云服务架构师</title>','<title>CloudMaster · iPhone 学习版</title>')
+html = inject(html,'<div class="metrics">','<div class="mobileQuick"><button onclick="fiveQuestions()">${ic("SquarePen",17)}5 题随练</button><button onclick="startReview(\'due\')">${ic("Layers",17)}到期 ${dueCards().length}</button><button id="fontChoice" onclick="fontSwitch()" aria-label="调整字号">字号 ${fontSizes[fontIndex]}</button></div><div class="metrics">')
+html = inject(html,'home();tick();',read('src/iphone.js')+'\nhome();tick();')
+html = inject(html,'<body>','<body><noscript>请在支持 JavaScript 的本地 HTML 阅读器中打开这个文件。</noscript>')
+html = inject(html,'class="phoneBtn"','class="phoneBtn" hidden')
+fs.writeFileSync(path.join(__dirname,'CloudMaster-iPhone.html'),html)

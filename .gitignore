@@ -1,0 +1,17 @@
+# Agent / tooling internals (do not publish)
+.codeartsdoer/
+.security/
+
+# Temporary analysis artifacts
+_ghrel.json
+_i18n_analyze.cjs
+_i18n_extract.cjs
+_i18n_strings.json
+
+# Dependencies
+node_modules/
+
+# OS junk
+Thumbs.db
+.DS_Store
+desktop.ini
